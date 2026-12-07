@@ -1,0 +1,32 @@
+import pygame
+pygame.init()
+screen = pygame.display.set_mode((600, 600))
+pygame.draw.rect(screen,(0,255,255), (0,0, 600, 600))
+pygame.draw.rect(screen,(0,255,0), (0,280, 600, 600))
+pygame.draw.ellipse(screen,(125,125,125), (120, 200, 110, 260))
+pygame.draw.circle(screen,(192,192,192), (175, 165), 50)
+pygame.draw.polygon(screen,(255,0,255),[[350, 450],[530, 450],[448, 200]])
+pygame.draw.circle(screen,(192,192,192), (448, 168), 50)
+pygame.draw.aaline(screen,(0,0,0), [205, 230], [290, 350], 1)
+pygame.draw.aaline(screen,(0,0,0), [520, 265], [580, 225], 1)
+pygame.draw.aaline(screen,(0,0,0), [453, 230], [520, 265], 1)
+pygame.draw.aaline(screen,(0,0,0), [432, 230], [290, 350], 1)
+pygame.draw.aaline(screen,(0,0,0), [140, 230], [65, 350], 1)
+pygame.draw.aaline(screen,(0,0,0), [453, 450], [453, 550], 1)
+pygame.draw.aaline(screen,(0,0,0), [425, 450], [425, 550], 1)
+pygame.draw.aaline(screen,(0,0,0), [400,550 ], [425, 550], 1)
+pygame.draw.aaline(screen,(0,0,0), [480, 550], [453, 550], 1)
+pygame.draw.aaline(screen,(0,0,0), [190, 440], [215, 550], 1)
+pygame.draw.aaline(screen,(0,0,0), [150, 445], [120, 550], 1)
+pygame.draw.aaline(screen,(0,0,0), [120, 550], [80, 550], 1)
+pygame.draw.aaline(screen,(0,0,0), [215, 550], [255, 550], 1)
+pygame.draw.polygon(screen,(225,225,0),[[65,350],[85,285],[15,300]])
+pygame.draw.circle(screen,(128,128,0), (33,285), 18)
+pygame.draw.circle(screen,(255,0,0), (65, 280), 18)
+pygame.draw.circle(screen,(255,255,255), (48, 265), 18)
+pygame.display.update()
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit() 
