@@ -1,0 +1,21 @@
+import turtle
+
+# Настройка экрана
+screen = turtle.Screen()
+screen.bgcolor("black")
+screen.setup(800, 600)
+
+# Настройка черепашки
+t = turtle.Turtle()
+t.speed(3)
+t.pensize(3)
+t.color("cyan")
+t.shape("turtle")  # Форма черепашки (по умолчанию "classic", варианты: "arrow", "turtle", "circle", "square", "triangle", "classic")
+
+# Рисование ровной спирали
+for i in range(400):
+    t.forward(i * 0.8)
+    t.right(25)
+
+t.hideturtle()
+screen.exitonclick()
