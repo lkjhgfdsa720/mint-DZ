@@ -1,0 +1,29 @@
+# pip install deep-translator
+
+from deep_translator import GoogleTranslator
+
+def main():
+    print("=== Переводчик ===")
+    print("Введите текст (или 'exit' для выхода)\n")
+
+    source = input("Язык оригинала (en, ru, de... или auto): ").strip() or "auto"
+    target = input("Язык перевода (ru, en, de...): ").strip() or "ru"
+
+    translator = GoogleTranslator(source=source, target=target)
+
+    while True:
+        text = input("\nТекст: ").strip()
+        if text.lower() in ("exit", "quit", "выход"):
+            print("Пока!")
+            break
+        if not text:
+            continue
+
+        try:
+            result = translator.translate(text)
+            print(f"Перевод: {result}")
+        except Exception as e:
+            print(f"Ошибка: {e}")
+
+if __name__ == "__main__":
+    main()
