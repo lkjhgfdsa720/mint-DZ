@@ -1,0 +1,96 @@
+import random
+
+def count_syllables(word):
+    """Простой подсчёт слогов по гласным (работает для русского и английского)."""
+    vowels = "аеёиоуыэюяaeiouy"
+    word = word.lower()
+    count = sum(1 for ch in word if ch in vowels)
+    # В английском "y" в конце и "e" немые — небольшая коррекция
+    if word.endswith("e") and not word.endswith(("le", "ee")):
+        count -= 1
+    return max(count, 1)  # каждое слово минимум 1 слог
+
+
+def split_into_sentences(text):
+    """Разбивает текст на предложения."""
+    import re
+    sentences = re.split(r'(?<=[.!?…])\s+', text.strip())
+    return [s.strip() for s in sentences if s.strip()]
+
+
+def split_into_phrases(text, max_words=4):
+    """Делит предложения на короткие фразы (по 1-4 слова)."""
+    import re
+    phrases = []
+    for sentence in split_into_sentences(text):
+        # Убираем знаки препинания по краям, но сохраняем внутри
+        clean = re.sub(r'[«»""]', '', sentence)
+        words = clean.split()
+        # Режем на куски по 1-4 слова
+        i = 0
+        while i < len(words):
+            chunk_size = random.randint(1, max_words)
+            chunk = words[i:i + chunk_size]
+            phrases.append(" ".join(chunk))
+            i += chunk_size
+    return phrases
+
+
+def syllables_in_phrase(phrase):
+    """Считает слоги во фразе."""
+    return sum(count_syllables(w) for w in phrase.split())
+
+
+def build_line(phrases, target_syllables, used):
+    """Собирает строку из фраз, пока слоги не достигнут цели."""
+    line = []
+    total = 0
+    available = [p for p in phrases if p not in used]
+
+    random.shuffle(available)
+    for phrase in available:
+        syl = syllables_in_phrase(phrase)
+        if total + syl <= target_syllables:
+            line.append(phrase)
+            used.add(phrase)
+            total += syl
+        if total >= target_syllables - 1:  # почти добрали
+            break
+
+    return " ".join(line)
+
+
+def generate_kobamur(text, pattern=(5, 7, 5)):
+    """Генерирует кобамбур из текста по заданному слоговому шаблону."""
+    phrases = split_into_phrases(text)
+    if not phrases:
+        return "Недостаточно текста для генерации."
+
+    used = set()
+    lines = []
+
+    for target in pattern:
+        line = build_line(phrases, target, used)
+        if not line:
+            line = random.choice(phrases)  # fallback
+        lines.append(line)
+
+    return "\n".join(lines)
+
+
+# === Пример использования ===
+if __name__ == "__main__":
+    source_text = """
+    Осень пришла незаметно. Листья пожелтели и начали падать на землю.
+    Ветер гонит их по дорожкам парка. Птицы улетают на юг.
+    Город становится тише, и только дождь напоминает о прошедшем лете.
+    """
+
+    print("=== Исходный текст ===")
+    print(source_text.strip())
+    print("\n=== Кобамбур (5-7-5) ===\n")
+
+    for i in range(3):  # 3 варианта
+        print(f"--- Вариант {i + 1} ---")
+        print(generate_kobamur(source_text, pattern=(5, 7, 5)))
+        print()
