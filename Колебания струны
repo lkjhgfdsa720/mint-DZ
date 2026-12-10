@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{article}
+
+% ===== Пакеты =====
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+
+\geometry{margin=2cm}
+\sisetup{locale=RU, per-mode=symbol}
+
+\title{\textbf{Изучение колебаний струны}\\[0.3em]
+\large Лабораторная работа 1.4.5 по курсу «Общая физика»}
+\author{Составители: П.В.~Попов, О.И.~Смирнова\\[0.5em]
+Выполнил: студент 1 курса группы Б06-605\\Суворов Максим Александрович}
+\date{МФТИ, 2026}
+
+\begin{document}
+\maketitle
+
+% ===== Цель =====
+\section*{Цель работы}
+Изучить поперечные стоячие волны на тонкой натянутой струне; измерить собственные
+частоты колебаний струны и проверить условие образования стоячих волн; измерить
+скорость распространения поперечных волн на струне и исследовать её зависимость
+от натяжения струны.
+
+\section*{Оборудование}
+Стальная струна на станине, набор грузов, электромагнитные датчики, звуковой
+генератор, двухканальный осциллограф, частотомер.
+
+% ===== Теория =====
+\section{Краткая теория}
+
+\subsection{Волновое уравнение}
+Для малых поперечных колебаний однородной гибкой струны выполняется волновое уравнение
+\begin{equation}
+\frac{\partial^2 y}{\partial t^2} = u^2 \frac{\partial^2 y}{\partial x^2},
+\qquad
+u = \sqrt{\frac{T}{\rho_1}},
+\label{eq:wave}
+\end{equation}
+где $T$~--- сила натяжения, $\rho_1$~--- погонная плотность струны.
+
+\subsection{Стоячие волны}
+При закреплённых концах ($y(0,t)=y(L,t)=0$) на длине струны укладывается целое
+число полуволн:
+\begin{equation}
+n\frac{\lambda_n}{2} = L, \qquad n\in\mathbb{N}.
+\label{eq:cond}
+\end{equation}
+Собственные частоты струны:
+\begin{equation}
+\nu_n = \frac{u}{\lambda_n} = \frac{n}{2L}\sqrt{\frac{T}{\rho_1}}.
+\label{eq:freq}
+\end{equation}
+
+% ===== Установка =====
+\section{Экспериментальная установка}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.85\textwidth}{\centering
+\vspace{3cm}
+\textit{Сюда вставьте схему установки (Рис.~3 из методички)}\\
+\texttt{\textbackslash includegraphics\{setup.png\}}
+\vspace{3cm}}}
+\caption{Схема экспериментальной установки}
+\label{fig:setup}
+\end{figure}
+
+\noindent\textbf{Исходные данные:}
+\[
+L = \SI{0.50}{m}, \qquad \rho = \SI{568.4}{mg/m}, \qquad d = \SI{0.3}{mm}.
+\]
+
+% ===== Результаты =====
+\section{Результаты измерений}
+
+\subsection{Груз $m_1 = \SI{937.2}{g}$}
+
+\begin{table}[H]
+\centering
+\caption{Резонансные частоты для $m_1 = \SI{937.2}{g}$}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $\nu_n$, Гц & $n$ & $\nu_n$, Гц\\
+\midrule
+1 & 115.9 & 2 & 232.1\\
+3 & 348.5 & 4 & 465.9\\
+5 & 584.9 & 6 & 696.2\\
+7 & 811.9 & 8 & 928.2\\
+9 & 1044.2 & 10 & 1159.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Расчётная скорость: $V_{\text{расч}} = \SI{116}{m/s}$,\quad
+средняя погрешность $\partial V = \SI{1.7}{Hz}$.
+
+\subsection{Груз $m_2 = \SI{1396.22}{g}$}
+
+\begin{table}[H]
+\centering
+\caption{Резонансные частоты для $m_2 = \SI{1396.22}{g}$}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $\nu_n$, Гц & $n$ & $\nu_n$, Гц\\
+\midrule
+1 & 148.9 & 2 & 298.6\\
+3 & 448.18 & 4 & 598.9\\
+5 & 748.4 & 6 & 899.9\\
+7 & 1053.1 & 8 & 1206.2\\
+9 & 1360.3 & 10 & 1509.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent $V_{\text{расч}} = \SI{154}{m/s}$,\quad $\partial V = \SI{2.1}{Hz}$.
+
+\subsection{Груз $m_3 = \SI{602.9}{g}$}
+
+\begin{table}[H]
+\centering
+\caption{Резонансные частоты для $m_3 = \SI{602.9}{g}$}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $\nu_n$, Гц & $n$ & $\nu_n$, Гц\\
+\midrule
+1 & 97.9 & 2 & 195.6\\
+3 & 295.9 & 4 & 391.6\\
+5 & 494.1 & 6 & 590.1\\
+7 & 655.3 & 8 & 782.1\\
+9 & 881.9 & 10 & 983.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent $V_{\text{расч}} = \SI{197}{m/s}$,\quad $\partial V = \SI{1.9}{Hz}$.
+
+% ===== Обработка =====
+\section{Обработка результатов}
+
+Скорость волны определяется по наклону зависимости $\nu_n(n)$:
+\begin{equation}
+\nu_n = k n, \qquad k = \frac{u}{2L} \;\Rightarrow\; u = 2Lk.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Результаты обработки}
+\begin{tabular}{lcccc}
+\toprule
+$m$, г & $k$, Гц & $u$, м/с & $\varepsilon_u$, \%\\
+\midrule
+602.9  & 97.58  & 97.58  & 1.7\\
+937.2  & 116.09 & 116.09 & 1.6\\
+1396.9 & 150.60 & 150.60 & 1.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Зависимость $u^2(T)$}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.85\textwidth}{\centering
+\vspace{3cm}
+\textit{Сюда вставьте график $u^2(T)$ (Рис.~5)}\\
+\texttt{\textbackslash includegraphics\{graph.png\}}
+\vspace{3cm}}}
+\caption{Зависимость квадрата скорости от силы натяжения.\\
+Наклон: $y = 1.5985\,x$}
+\label{fig:graph}
+\end{figure}
+
+Из графика: $u^2 = 1.5985\,T$. С учётом $u^2 = T/\rho_1$ получаем
+\[
+\rho_1^{\text{эксп}} = \frac{1}{1.5985} \approx \SI{625.6}{mg/m}.
+\]
+Относительное расхождение с табличным значением:
+\[
+\varepsilon_\rho = \frac{625.6 - 568.4}{568.4}\cdot 100\% \approx 10\%.
+\]
+
+% ===== Вывод =====
+\section{Вывод}
+В лабораторной работе экспериментально исследовано распространение поперечных
+стоячих волн на упругой струне. Подтверждено:
+\begin{itemize}
+  \item условие образования стоячих волн $n\lambda_n/2 = L$;
+  \item линейная связь $\nu_n \propto n$ с коэффициентом $k = u/(2L)$;
+  \item линейная зависимость $u^2$ от силы натяжения $T$, проходящая через начало координат,
+        что согласуется с формулой $u = \sqrt{T/\rho_1}$.
+\end{itemize}
+Экспериментальное значение погонной плотности $\rho_1 \approx \SI{625.6}{mg/m}$
+отличается от табличного ($\SI{568.4}{mg/m}$) примерно на $10\%$, что объясняется
+погрешностями измерения массы, длины струны и определения резонансных частот.
+
+\end{document}
