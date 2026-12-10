@@ -1,0 +1,15 @@
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Чётные числа
+evens = [n for n in numbers if n % 2 == 0]
+print("Чётные:", evens)
+
+# Числа больше 5
+big = [n for n in numbers if n > 5]
+print("Больше 5:", big)
+
+# Поиск элемента
+if 7 in numbers:
+    print("7 есть в списке, индекс:", numbers.index(7))
+
+
