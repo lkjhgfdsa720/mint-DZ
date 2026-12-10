@@ -1,0 +1,33 @@
+# Создание и основные действия
+numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+
+print("Список:", numbers)
+print("Длина:", len(numbers))
+print("Первый элемент:", numbers[0])
+print("Последний элемент:", numbers[-1])
+print("Срез [1:4]:", numbers[1:4])
+print("Сумма:", sum(numbers))
+print("Максимум:", max(numbers))
+print("Минимум:", min(numbers))
+print("Среднее:", sum(numbers) / len(numbers))
+
+fruits = ["яблоко", "банан", "вишня"]
+
+fruits.append("груша")        # в конец
+fruits.insert(1, "апельсин")  # по индексу
+fruits.remove("банан")        # по значению
+last = fruits.pop()           # удалить и вернуть последний
+
+print("Список:", fruits)
+print("Удалён последний:", last)
+
+numbers = [5, 2, 8, 1, 9, 3]
+
+print("По возрастанию:", sorted(numbers))
+print("По убыванию:", sorted(numbers, reverse=True))
+
+words = ["яблоко", "банан", "киви", "апельсин"]
+print("По длине:", sorted(words, key=len))
+
+numbers.reverse()
+print("Реверс:", numbers)
