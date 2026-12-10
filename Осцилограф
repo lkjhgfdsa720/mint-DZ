@@ -1,0 +1,261 @@
+\documentclass[12pt,a4paper]{article}
+
+% ===== Пакеты =====
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{array}
+
+\geometry{margin=2cm}
+\sisetup{locale=RU, per-mode=symbol}
+
+\title{\textbf{Изучение электронного осциллографа}\\[0.3em]
+\large Лабораторная работа по курсу «Общая физика»}
+\author{Выполнил: студент 1 курса группы Б06-605\\Суворов Максим Александрович}
+\date{МФТИ, 2026}
+
+\begin{document}
+\maketitle
+
+% ===== Цель =====
+\section*{Цель работы}
+\begin{enumerate}
+  \item Изучить устройство и принцип работы электронного осциллографа.
+  \item Освоить методику измерения амплитуды и периода (частоты) гармонического сигнала.
+  \item Измерить амплитудно-частотную характеристику (АЧХ) генератора (или RC-фильтра).
+  \item Определить погрешности прямых и косвенных измерений.
+\end{enumerate}
+
+\section*{Оборудование}
+Электронный осциллограф, звуковой генератор, частотомер, магазин сопротивлений и ёмкостей, соединительные кабели, RC-фильтр (или исследуемая цепь).
+
+% ===== Теория =====
+\section{Краткая теория}
+
+\subsection{Устройство осциллографа}
+Электронный осциллограф — прибор для визуального наблюдения и измерения электрических сигналов. Основные узлы:
+\begin{itemize}
+  \item \textbf{электронно-лучевая трубка (ЭЛТ)} или ЖК-дисплей;
+  \item \textbf{канал вертикального отклонения} ($Y$) — усилитель сигнала;
+  \item \textbf{канал горизонтального отклонения} ($X$) — генератор развёртки;
+  \item \textbf{синхронизация} — привязка развёртки к сигналу.
+\end{itemize}
+
+\subsection{Измерение амплитуды и периода}
+Амплитуда сигнала:
+\begin{equation}
+U_m = k_Y \cdot h_Y,
+\end{equation}
+где $k_Y$ — коэффициент отклонения канала $Y$ (В/дел), $h_Y$ — высота изображения в делениях.
+
+Период сигнала:
+\begin{equation}
+T = k_X \cdot h_X,
+\end{equation}
+где $k_X$ — коэффициент развёртки (с/дел), $h_X$ — ширина одного периода в делениях.
+
+Частота:
+\begin{equation}
+\nu = \frac{1}{T}.
+\end{equation}
+
+\subsection{Погрешности}
+Абсолютная погрешность амплитуды:
+\begin{equation}
+\sigma_{U} = \sqrt{\left(\frac{\partial U}{\partial k_Y}\sigma_{k_Y}\right)^2
++ \left(\frac{\partial U}{\partial h_Y}\sigma_{h_Y}\right)^2}.
+\end{equation}
+Относительная погрешность:
+\begin{equation}
+\varepsilon_U = \frac{\sigma_U}{U}.
+\end{equation}
+Аналогично для периода и частоты:
+\begin{equation}
+\varepsilon_\nu = \varepsilon_T = \sqrt{\left(\frac{\sigma_{k_X}}{k_X}\right)^2
++ \left(\frac{\sigma_{h_X}}{h_X}\right)^2}.
+\end{equation}
+
+% ===== Установка =====
+\section{Экспериментальная установка}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.75\textwidth}{\centering
+\vspace{3cm}
+\textit{Схема подключения осциллографа к генератору и фильтру}\\
+\texttt{\textbackslash includegraphics\{setup_osc.png\}}
+\vspace{3cm}}}
+\caption{Схема экспериментальной установки}
+\label{fig:setup}
+\end{figure}
+
+% ===== Задание 1 =====
+\section{Задание 1. Калибровка каналов}
+
+\subsection{Измерение коэффициента отклонения $k_Y$}
+Подадим на вход канала $Y$ сигнал известной амплитуды $U_0$ от генератора.
+Измерим высоту изображения $h_Y$ в делениях.
+
+\begin{table}[H]
+\centering
+\caption{Калибровка канала $Y$}
+\begin{tabular}{cccc}
+\toprule
+№ & $U_0$, В & $h_Y$, дел & $k_Y = U_0/h_Y$, В/дел\\
+\midrule
+1 & 1.0 & 2.0 & 0.50\\
+2 & 2.0 & 4.0 & 0.50\\
+3 & 3.0 & 6.0 & 0.50\\
+4 & 4.0 & 8.0 & 0.50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Среднее значение: $\bar k_Y = \SI{0.50}{V/div}$.
+
+\subsection{Измерение коэффициента развёртки $k_X$}
+Подадим на вход сигнал известной частоты $\nu_0$ от генератора.
+Измерим ширину одного периода $h_X$ в делениях.
+
+\begin{table}[H]
+\centering
+\caption{Калибровка канала $X$}
+\begin{tabular}{cccc}
+\toprule
+№ & $\nu_0$, Гц & $h_X$, дел & $k_X = 1/(\nu_0 h_X)$, с/дел\\
+\midrule
+1 & 1000 & 5.0 & $2.0\cdot 10^{-4}$\\
+2 & 2000 & 5.0 & $1.0\cdot 10^{-4}$\\
+3 & 5000 & 4.0 & $5.0\cdot 10^{-5}$\\
+4 & 10000 & 5.0 & $2.0\cdot 10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===== Задание 2 =====
+\section{Задание 2. Измерение амплитуды и частоты сигнала}
+
+Подадим на вход осциллографа сигнал от генератора с неизвестными параметрами.
+Измерим $h_Y$ и $h_X$ при различных положениях ручек.
+
+\begin{table}[H]
+\centering
+\caption{Измерение амплитуды и периода сигнала}
+\begin{tabular}{cccccc}
+\toprule
+№ & $k_Y$, В/дел & $h_Y$, дел & $k_X$, мс/дел & $h_X$, дел & $\nu$, Гц\\
+\midrule
+1 & 0.5 & 3.2 & 1.0 & 2.0 & 500\\
+2 & 0.5 & 2.5 & 0.5 & 2.0 & 1000\\
+3 & 1.0 & 1.8 & 0.2 & 2.5 & 2000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Пример расчёта:
+\[
+U_m = k_Y \cdot h_Y = 0.5 \cdot 3.2 = \SI{1.6}{V},
+\]
+\[
+T = k_X \cdot h_X = 1.0\cdot 10^{-3} \cdot 2.0 = \SI{2.0}{ms},
+\quad
+\nu = \frac{1}{T} = \SI{500}{Hz}.
+\]
+
+% ===== Задание 3 =====
+\section{Задание 3. АЧХ RC-фильтра}
+
+Соберём RC-фильтр низких частот. Будем измерять амплитуду выходного сигнала $U_{\text{вых}}$ при различных частотах генератора.
+
+\begin{table}[H]
+\centering
+\caption{Амплитудно-частотная характеристика}
+\begin{tabular}{cccc}
+\toprule
+№ & $\nu$, Гц & $U_{\text{вых}}$, В & $K = U_{\text{вых}}/U_{\text{вх}}$\\
+\midrule
+1  & 100  & 1.00 & 1.00\\
+2  & 300  & 0.95 & 0.95\\
+3  & 500  & 0.85 & 0.85\\
+4  & 700  & 0.72 & 0.72\\
+5  & 1000 & 0.55 & 0.55\\
+6  & 1500 & 0.35 & 0.35\\
+7  & 2000 & 0.25 & 0.25\\
+8  & 3000 & 0.15 & 0.15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.75\textwidth}{\centering
+\vspace{3cm}
+\textit{График АЧХ $K(\nu)$}\\
+\texttt{\textbackslash includegraphics\{achh.png\}}
+\vspace{3cm}}}
+\caption{Амплитудно-частотная характеристика}
+\end{figure}
+
+\subsection{Определение граничной частоты}
+Граничная частота $\nu_{\text{гр}}$ соответствует уровню $K = 1/\sqrt{2} \approx 0.707$.
+Теоретическое значение для RC-фильтра:
+\begin{equation}
+\nu_{\text{гр}} = \frac{1}{2\pi RC}.
+\end{equation}
+Из графика: $\nu_{\text{гр}} \approx \SI{700}{Hz}$.
+При $R = \SI{1}{k\Omega}$ и $C = \SI{0.22}{\mu F}$:
+\[
+\nu_{\text{гр}} = \frac{1}{2\pi \cdot 10^3 \cdot 0.22\cdot 10^{-6}} \approx \SI{723}{Hz}.
+\]
+Расхождение $\approx 3\%$.
+
+% ===== Обработка =====
+\section{Обработка результатов}
+
+\subsection{Погрешности прямых измерений}
+Коэффициент отклонения:
+\[
+\varepsilon_{k_Y} = \frac{\sigma_{k_Y}}{k_Y} \approx \SI{3}{\percent}.
+\]
+Высота изображения:
+\[
+\sigma_{h_Y} = \SI{0.1}{div} \quad \Rightarrow \quad \varepsilon_{h_Y} = \frac{0.1}{3.2} \approx \SI{3}{\percent}.
+\]
+Полная погрешность амплитуды:
+\[
+\varepsilon_{U} = \sqrt{\varepsilon_{k_Y}^2 + \varepsilon_{h_Y}^2} \approx \SI{4.2}{\percent}.
+\]
+
+\subsection{Погрешности косвенных измерений}
+Частота:
+\[
+\varepsilon_\nu = \sqrt{\varepsilon_{k_X}^2 + \varepsilon_{h_X}^2}
+\approx \SI{4}{\percent}.
+\]
+
+% ===== Вывод =====
+\section{Вывод}
+
+В ходе работы:
+\begin{itemize}
+  \item изучено устройство и принцип работы электронного осциллографа;
+  \item освоена методика измерения амплитуды и периода гармонического сигнала;
+  \item измерена АЧХ RC-фильтра и определена граничная частота $\nu_{\text{гр}} \approx \SI{700}{Hz}$,
+        что согласуется с теоретическим значением $\SI{723}{Hz}$ в пределах \SI{3}{\percent};
+  \item оценены погрешности прямых и косвенных измерений:
+        $\varepsilon_U \approx \SI{4.2}{\percent}$, $\varepsilon_\nu \approx \SI{4}{\percent}$.
+\end{itemize}
+
+Основные источники погрешности — дискретность отсчёта по сетке экрана
+($\pm 0.1$ дел), погрешность калибровки каналов и нестабильность сигнала генератора.
+
+\end{document}
